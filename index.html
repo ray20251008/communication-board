@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>客製化溝通板 - 船型整合設計</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- FontAwesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="mode-use">
+
+  <!-- 頂部浮動控制列 (Edit/Use mode, Save, Load, Print) -->
+  <header class="control-header no-print">
+    <div class="control-container">
+      <div class="brand">
+        <i class="fa-solid fa-ship brand-icon"></i>
+        <span>溝通板客製系統</span>
+      </div>
+
+      <div class="mode-toggle">
+        <button id="btnModeUse" class="mode-btn active" title="切換為點擊溝通與語音發音模式">
+          <i class="fa-solid fa-hand-pointer"></i> 溝通模式
+        </button>
+        <button id="btnModeEdit" class="mode-btn" title="切換為照片上傳與文字編輯模式">
+          <i class="fa-solid fa-pen-to-square"></i> 編輯模式
+        </button>
+      </div>
+
+      <div class="action-buttons">
+        <button id="btnTestVoice" class="action-btn" title="測試中文語音">
+          <i class="fa-solid fa-volume-high"></i> 測試語音
+        </button>
+        <button id="btnExport" class="action-btn" title="下載資料備份檔(含照片)">
+          <i class="fa-solid fa-download"></i> 匯出設定
+        </button>
+        <label for="importFile" class="action-btn" title="匯入已備份的設定檔">
+          <i class="fa-solid fa-upload"></i> 匯入設定
+          <input type="file" id="importFile" accept=".json" style="display:none;">
+        </label>
+        <button id="btnPrint" class="action-btn btn-primary" title="列印或另存為PDF實體溝通板">
+          <i class="fa-solid fa-print"></i> 列印溝通板
+        </button>
+        <button id="btnReset" class="action-btn btn-danger" title="重設為原廠預設內容">
+          <i class="fa-solid fa-rotate-left"></i> 重設
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 編輯模式提醒 Banner (no-print) -->
+  <div id="editNoticeBanner" class="edit-notice-banner no-print" style="display: none;">
+    <i class="fa-solid fa-circle-info"></i>
+    <span>【編輯模式已開啟】點擊任何文字即可直接修改；點擊卡片相片區域可選擇電腦/手機中的照片上傳。</span>
+  </div>
+
+  <!-- 主溝通板劃分區域 (Main Canvas) -->
+  <main class="board-canvas" id="boardCanvas">
+
+    <!-- 頂部標題列與兩側區域 -->
+    <div class="board-top-section">
+      
+      <!-- 左上：核心主詞與人物 -->
+      <div class="sub-panel core-subjects-panel" id="panelCoreSubjects">
+        <div class="panel-header-badge">
+          <span class="editable-text" contenteditable="false" data-key="core_subjects_title">核心主詞與人物</span>
+        </div>
+        <div class="core-grid" id="gridCoreSubjects">
+          <!-- 6 core subject cards JS injected -->
+        </div>
+      </div>
+
+      <!-- 中上：大標題 -->
+      <div class="board-main-title">
+        <h1 class="editable-text" contenteditable="false" data-key="board_main_title">溝通板整合設計指南</h1>
+      </div>
+
+      <!-- 右上：判斷與確認 -->
+      <div class="sub-panel judgment-panel" id="panelJudgment">
+        <div class="panel-header-badge alt-badge">
+          <span class="editable-text" contenteditable="false" data-key="judgment_title">判斷與確認</span>
+        </div>
+        <div class="instruction-pill">
+          <span class="editable-text" contenteditable="false" data-key="judgment_instruction">請指著對應的符號</span>
+        </div>
+        <div class="judgment-buttons">
+          <button class="judgment-btn btn-yes" data-speak="是" data-word="是 / 好">
+            <div class="judgment-icon"><i class="fa-solid fa-check"></i></div>
+            <span class="editable-text" contenteditable="false" data-key="btn_yes_label">是 / 好</span>
+          </button>
+          <button class="judgment-btn btn-no" data-speak="不" data-word="否 / 不好">
+            <div class="judgment-icon"><i class="fa-solid fa-xmark"></i></div>
+            <span class="editable-text" contenteditable="false" data-key="btn_no_label">否 / 不好</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 三大船艙主要內容區域 (Ship Hulls Container) -->
+    <div class="ships-container">
+
+      <!-- 船艙 1 (左船)：人物篇 & 主詞 -->
+      <div class="ship-hull ship-people" id="shipPeople">
+        <div class="ship-bow">
+          <div class="ship-mast"></div>
+          <div class="ship-cabin-window"></div>
+        </div>
+        <div class="ship-body">
+          <div class="ship-title-banner">
+            <h2 class="editable-text" contenteditable="false" data-key="ship_people_title">人物篇 & 主詞</h2>
+          </div>
+          <div class="instruction-banner">
+            <span class="editable-text" contenteditable="false" data-key="ship_people_instruction">請指著您想找的人</span>
+          </div>
+
+          <div class="cards-grid grid-2col" id="gridPeople">
+            <!-- 8 cards injected via JS -->
+          </div>
+        </div>
+        <div class="ship-stern"></div>
+      </div>
+
+      <!-- 船艙 2 (中船)：描述與狀態篇 -->
+      <div class="ship-hull ship-description" id="shipDescription">
+        <div class="ship-bow">
+          <div class="ship-mast"></div>
+          <div class="ship-cabin-window"></div>
+        </div>
+        <div class="ship-body">
+          <div class="ship-title-banner">
+            <h2 class="editable-text" contenteditable="false" data-key="ship_desc_title">描述與狀態篇</h2>
+          </div>
+          <div class="instruction-banner">
+            <span class="editable-text" contenteditable="false" data-key="ship_desc_instruction">請指著您想表達方式或狀態</span>
+          </div>
+
+          <div class="cards-grid grid-2col" id="gridDescription">
+            <!-- 8 cards injected via JS -->
+          </div>
+        </div>
+        <div class="ship-stern"></div>
+      </div>
+
+      <!-- 船艙 3 (右船)：物品篇 & 動作 -->
+      <div class="ship-hull ship-items-actions" id="shipItemsActions">
+        <div class="ship-bow">
+          <div class="ship-mast"></div>
+          <div class="ship-cabin-window"></div>
+        </div>
+        <div class="ship-body">
+          <div class="ship-title-banner">
+            <h2 class="editable-text" contenteditable="false" data-key="ship_items_title">物品篇 & 動作</h2>
+          </div>
+
+          <!-- 子區塊 1：物品 -->
+          <div class="sub-ship-section">
+            <div class="instruction-banner">
+              <span class="editable-text" contenteditable="false" data-key="items_instruction">請指著您需要的物品</span>
+            </div>
+            <div class="cards-grid grid-3col" id="gridItems">
+              <!-- 9 cards injected via JS -->
+            </div>
+          </div>
+
+          <!-- 子區塊 2：動作 -->
+          <div class="sub-ship-section margin-top-sm">
+            <div class="instruction-banner">
+              <span class="editable-text" contenteditable="false" data-key="actions_instruction">請指著您想做的事情</span>
+            </div>
+            <div class="cards-grid grid-3col" id="gridActions">
+              <!-- 9 cards injected via JS -->
+            </div>
+          </div>
+
+        </div>
+        <div class="ship-stern"></div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- 底部語句組合欄 (Sentence Builder Bar) -->
+  <div class="sentence-bar-wrapper no-print" id="sentenceBarWrapper">
+    <div class="sentence-bar-container">
+      <div class="sentence-label">
+        <i class="fa-solid fa-comments"></i> 語句組合：
+      </div>
+      <div class="sentence-tokens" id="sentenceTokens">
+        <span class="placeholder-text">點擊卡片組合句子...</span>
+      </div>
+      <div class="sentence-actions">
+        <button id="btnSpeakSentence" class="sentence-btn btn-speak" title="朗讀整句">
+          <i class="fa-solid fa-volume-high"></i> 播放語句
+        </button>
+        <button id="btnBackspace" class="sentence-btn btn-back" title="刪除最後一個詞">
+          <i class="fa-solid fa-delete-left"></i>
+        </button>
+        <button id="btnClearSentence" class="sentence-btn btn-clear" title="清空語句">
+          <i class="fa-solid fa-trash-can"></i> 清空
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 隱藏的檔案上傳 input 用於卡片相片選擇 -->
+  <input type="file" id="cardPhotoInput" accept="image/*" style="display:none;">
+
+  <script src="app.js"></script>
+</body>
+</html>
