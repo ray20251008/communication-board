@@ -4,6 +4,14 @@
 
 // 預設資料結構 (包含參考圖片中的預設文字與圖示)
 const defaultBoardData = {
+  frames: {
+    boardCanvas: null,
+    shipPeople: null,
+    shipDescription: null,
+    shipItemsActions: null,
+    panelCoreSubjects: null,
+    panelJudgment: null
+  },
   textData: {
     board_main_title: "溝通板整合設計指南",
     core_subjects_title: "核心主詞與人物",
@@ -125,8 +133,65 @@ function renderAll() {
   renderGrid("gridItems", boardData.items, "items");
   renderGrid("gridActions", boardData.actions, "actions");
 
-  // 3. 更新編輯模式狀態
+  // 3. 渲染自訂版面外框背景
+  renderContainerFrames();
+
+  // 4. 更新編輯模式狀態
   updateEditModeUI();
+}
+
+function renderContainerFrames() {
+  if (!boardData.frames) boardData.frames = {};
+
+  const frameContainers = [
+    "shipPeople",
+    "shipDescription",
+    "shipItemsActions",
+    "panelCoreSubjects",
+    "panelJudgment"
+  ];
+
+  frameContainers.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    // 清除舊的 overlay
+    const oldOverlay = el.querySelector(".ship-frame-overlay");
+    if (oldOverlay) oldOverlay.remove();
+
+    // 如果有自訂背景圖
+    if (boardData.frames[id]) {
+      el.style.backgroundImage = `url(${boardData.frames[id]})`;
+    } else {
+      el.style.backgroundImage = "";
+    }
+
+    // 建立更換外框按鈕
+    const overlay = document.createElement("div");
+    overlay.className = "ship-frame-overlay no-print";
+    overlay.innerHTML = `
+      <i class="fa-solid fa-image"></i>
+      <span>更換外框</span>
+      ${boardData.frames[id] ? '<button class="photo-overlay-btn btn-remove-frame" title="恢復預設外框">重設</button>' : ''}
+    `;
+
+    overlay.addEventListener("click", (e) => {
+      if (!isEditMode) return;
+      e.stopPropagation();
+
+      if (e.target.classList.contains("btn-remove-frame")) {
+        boardData.frames[id] = null;
+        saveToLocalStorage();
+        renderAll();
+        return;
+      }
+
+      targetFrameContainerId = id;
+      document.getElementById("framePhotoInput").click();
+    });
+
+    el.appendChild(overlay);
+  });
 }
 
 function renderGrid(containerId, cardsList, sectionKey) {
@@ -335,6 +400,8 @@ function findCardById(id) {
   return null;
 }
 
+let targetFrameContainerId = null;
+
 // 相片檔案選擇處理
 function initPhotoUpload() {
   const photoInput = document.getElementById("cardPhotoInput");
@@ -355,6 +422,29 @@ function initPhotoUpload() {
       saveToLocalStorage();
       renderAll();
       photoInput.value = ""; // reset
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // 版面外框選擇處理
+  const frameInput = document.getElementById("framePhotoInput");
+  frameInput.addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file || !targetFrameContainerId) return;
+
+    if (file.size > 4 * 1024 * 1024) {
+      alert("外框圖片過大，請選擇小於 4MB 的圖片！");
+      frameInput.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      if (!boardData.frames) boardData.frames = {};
+      boardData.frames[targetFrameContainerId] = event.target.result;
+      saveToLocalStorage();
+      renderAll();
+      frameInput.value = ""; // reset
     };
     reader.readAsDataURL(file);
   });
