@@ -181,11 +181,21 @@ body {
 .board-canvas {
   max-width: 1400px;
   margin: 20px auto;
-  padding: 0 15px;
+  padding: 45px 55px;
   display: flex;
   flex-direction: column;
   gap: 20px;
   width: 100%;
+  position: relative;
+  transition: background-image 0.3s ease, border-color 0.3s ease, padding 0.3s ease;
+  border-radius: 30px;
+}
+
+.board-canvas.has-custom-frame {
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
 /* 頂部標題列與兩側區域 */

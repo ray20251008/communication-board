@@ -102,6 +102,10 @@ function loadFromLocalStorage() {
   if (saved) {
     try {
       boardData = JSON.parse(saved);
+      if (!boardData.frames) boardData.frames = {};
+      if (!boardData.frames.boardCanvas) {
+        boardData.frames.boardCanvas = defaultBoardData.frames.boardCanvas;
+      }
     } catch (e) {
       console.error("無法解析 localstorage 資料:", e);
       boardData = JSON.parse(JSON.stringify(defaultBoardData));
