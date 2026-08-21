@@ -629,6 +629,32 @@ function initEventListeners() {
     }
   });
 
+  // 9. 折疊/展開溝通原則
+  const btnTogglePrinciples = document.getElementById("btnTogglePrinciples");
+  const principlesHeader = document.getElementById("principlesHeader");
+  const principlesContent = document.getElementById("principlesContent");
+  const principlesToggleIcon = document.getElementById("principlesToggleIcon");
+
+  if (principlesHeader && principlesContent) {
+    const toggleFunc = () => {
+      if (principlesContent.style.display === "none") {
+        principlesContent.style.display = "grid";
+        principlesToggleIcon.className = "fa-solid fa-chevron-up";
+      } else {
+        principlesContent.style.display = "none";
+        principlesToggleIcon.className = "fa-solid fa-chevron-down";
+      }
+    };
+    btnTogglePrinciples?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleFunc();
+    });
+    principlesHeader.addEventListener("click", (e) => {
+      if (e.target.classList.contains("editable-text") && isEditMode) return;
+      toggleFunc();
+    });
+  }
+
   // 相片上傳與文字編輯
   initPhotoUpload();
   initTextEditListeners();
