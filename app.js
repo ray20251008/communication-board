@@ -144,34 +144,50 @@ function renderContainerFrames() {
   if (!boardData.frames) boardData.frames = {};
 
   const frameContainers = [
-    "shipPeople",
-    "shipDescription",
-    "shipItemsActions",
-    "panelCoreSubjects",
-    "panelJudgment"
+    { id: "boardCanvas", label: "更換最外層外框" },
+    { id: "shipPeople", label: "更換外框" },
+    { id: "shipDescription", label: "更換外框" },
+    { id: "shipItemsActions", label: "更換外框" },
+    { id: "panelCoreSubjects", label: "更換外框" },
+    { id: "panelJudgment", label: "更換外框" }
   ];
 
-  frameContainers.forEach(id => {
+  frameContainers.forEach(item => {
+    const id = item.id;
+    const labelText = item.label;
     const el = document.getElementById(id);
     if (!el) return;
 
-    // 清除舊的 overlay
-    const oldOverlay = el.querySelector(".ship-frame-overlay");
-    if (oldOverlay) oldOverlay.remove();
+    // 清除該元素專屬的舊 overlay
+    Array.from(el.children).forEach(child => {
+      if (child.classList && child.classList.contains("ship-frame-overlay") && child.dataset.frameId === id) {
+        child.remove();
+      }
+    });
 
     // 如果有自訂背景圖
     if (boardData.frames[id]) {
       el.style.backgroundImage = `url(${boardData.frames[id]})`;
+      el.style.backgroundSize = "cover";
+      el.style.backgroundPosition = "center";
+      el.style.backgroundRepeat = "no-repeat";
+      if (id === "boardCanvas") {
+        el.classList.add("has-custom-frame");
+      }
     } else {
       el.style.backgroundImage = "";
+      if (id === "boardCanvas") {
+        el.classList.remove("has-custom-frame");
+      }
     }
 
     // 建立更換外框按鈕
     const overlay = document.createElement("div");
-    overlay.className = "ship-frame-overlay no-print";
+    overlay.className = `ship-frame-overlay no-print ${id === "boardCanvas" ? "board-canvas-frame-overlay" : ""}`;
+    overlay.dataset.frameId = id;
     overlay.innerHTML = `
       <i class="fa-solid fa-image"></i>
-      <span>更換外框</span>
+      <span>${labelText}</span>
       ${boardData.frames[id] ? '<button class="photo-overlay-btn btn-remove-frame" title="恢復預設外框">重設</button>' : ''}
     `;
 
@@ -654,6 +670,13 @@ function initEventListeners() {
       toggleFunc();
     });
   }
+
+  // 10. 更換最外層外框按鈕
+  document.getElementById("btnChangeOuterFrame")?.addEventListener("click", () => {
+    if (!isEditMode) return;
+    targetFrameContainerId = "boardCanvas";
+    document.getElementById("framePhotoInput").click();
+  });
 
   // 相片上傳與文字編輯
   initPhotoUpload();

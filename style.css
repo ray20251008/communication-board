@@ -365,9 +365,26 @@ body {
   transition: opacity 0.2s ease, transform 0.15s ease;
 }
 
-.mode-edit .ship-hull:hover .ship-frame-overlay,
-.mode-edit .sub-panel:hover .ship-frame-overlay {
+.mode-edit .ship-hull:hover > .ship-frame-overlay,
+.mode-edit .sub-panel:hover > .ship-frame-overlay,
+.mode-edit .board-canvas:hover > .board-canvas-frame-overlay {
   opacity: 1;
+}
+
+.board-canvas-frame-overlay {
+  top: 10px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.85);
+  border: 2px solid #00d9ff;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 20px;
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.4);
+}
+
+.mode-edit .board-canvas {
+  border: 2px dashed rgba(0, 217, 255, 0.4);
+  border-radius: 24px;
 }
 
 .ship-frame-overlay:hover {
