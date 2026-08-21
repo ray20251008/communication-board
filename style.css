@@ -555,17 +555,17 @@ body {
   box-shadow: 0 0 15px #00d9ff;
 }
 
-/* 卡片圖片容器 */
+/* 卡片圖片容器 (大幅放大圖片展示) */
 .card-img-wrapper {
   width: 100%;
-  height: 52px;
+  height: 70px;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   overflow: hidden;
   border-radius: 8px;
-  background: #f8f9fa;
+  background: #ffffff;
 }
 
 .card-img {
@@ -575,8 +575,8 @@ body {
 }
 
 .card-icon-fallback {
-  font-size: 2rem;
-  color: #4a6fa5;
+  font-size: 2.6rem;
+  color: #3572bf;
 }
 
 /* 編輯模式下的照片更換覆蓋層 */
@@ -1022,31 +1022,44 @@ body {
     color: #000000 !important;
   }
 
-  /* 輸出列印時，每張卡片皆強制為 5cm x 5cm (50mm x 50mm) 實體尺寸 */
-  .card {
+  /* 核心修正：強制覆蓋所有網格為 Flex 排列，防止 2col / 3col 拉長卡片為扁平長方形 */
+  .cards-grid, .grid-2col, .grid-3col, .core-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    grid-template-columns: none !important;
+    gap: 4mm !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+  }
+
+  /* 輸出列印時，每張卡片皆強制為 5cm x 5cm (50mm x 50mm) 正方形實體尺寸 */
+  .card, .core-grid .card {
     width: 5cm !important;
     height: 5cm !important;
     min-width: 5cm !important;
     min-height: 5cm !important;
     max-width: 5cm !important;
     max-height: 5cm !important;
+    aspect-ratio: 1 / 1 !important;
     box-sizing: border-box !important;
     box-shadow: none !important;
-    border: 2px solid #333333 !important;
+    border: 2px solid #222222 !important;
+    border-radius: 4mm !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: space-between !important;
-    padding: 3mm !important;
+    padding: 2mm !important;
     background: #ffffff !important;
   }
 
-  /* 卡片圖片容器適應 5cm 框架 */
-  .card-img-wrapper {
-    width: 100% !important;
-    height: 3.4cm !important;
+  /* 圖片容器占滿 5cm 正方形框架 (圖片極大化呈現) */
+  .card-img-wrapper, .core-grid .card-img-wrapper {
+    width: 4.4cm !important;
+    height: 3.8cm !important;
+    max-height: 3.8cm !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -1062,46 +1075,22 @@ body {
   }
 
   .card-icon-fallback {
-    font-size: 2.2rem !important;
-    color: #222222 !important;
+    font-size: 3rem !important;
+    color: #111111 !important;
   }
 
   /* 卡片文字標籤適應 5cm 框架 */
-  .card-label {
-    height: 1.1cm !important;
+  .card-label, .core-grid .card-label {
+    height: 0.9cm !important;
+    line-height: 0.9cm !important;
     width: 100% !important;
-    font-size: 0.95rem !important;
+    font-size: 1rem !important;
     font-weight: bold !important;
     color: #000000 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     text-align: center !important;
-    line-height: 1.2 !important;
     word-break: break-all !important;
-  }
-
-  /* 核心主詞卡片輸出時同樣保持 5cm x 5cm */
-  .core-grid .card {
-    width: 5cm !important;
-    height: 5cm !important;
-    min-width: 5cm !important;
-    min-height: 5cm !important;
-  }
-
-  .core-grid .card-img-wrapper {
-    height: 3.4cm !important;
-  }
-
-  .core-grid .card-label {
-    font-size: 0.95rem !important;
-  }
-
-  /* 卡片網格列印排列 */
-  .cards-grid {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 3mm !important;
-    justify-content: flex-start !important;
   }
 }
