@@ -1032,34 +1032,34 @@ body {
     align-items: flex-start !important;
   }
 
-  /* 輸出列印時，每張卡片皆強制為 5cm x 5cm (50mm x 50mm) 正方形實體尺寸 */
+  /* 輸出列印時，每張卡片皆強制為 6cm x 6cm (60mm x 60mm) 正方形實體尺寸 */
   .card, .core-grid .card {
-    width: 5cm !important;
-    height: 5cm !important;
-    min-width: 5cm !important;
-    min-height: 5cm !important;
-    max-width: 5cm !important;
-    max-height: 5cm !important;
+    width: 6cm !important;
+    height: 6cm !important;
+    min-width: 6cm !important;
+    min-height: 6cm !important;
+    max-width: 6cm !important;
+    max-height: 6cm !important;
     aspect-ratio: 1 / 1 !important;
     box-sizing: border-box !important;
     box-shadow: none !important;
     border: 2px solid #222222 !important;
-    border-radius: 4mm !important;
+    border-radius: 5mm !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: space-between !important;
-    padding: 2mm !important;
+    padding: 2.5mm !important;
     background: #ffffff !important;
   }
 
-  /* 圖片容器占滿 5cm 正方形框架 (圖片極大化呈現) */
+  /* 圖片容器佔滿 6cm 正方形框架 (圖片極大化呈現) */
   .card-img-wrapper, .core-grid .card-img-wrapper {
-    width: 4.4cm !important;
-    height: 3.8cm !important;
-    max-height: 3.8cm !important;
+    width: 5.3cm !important;
+    height: 4.6cm !important;
+    max-height: 4.6cm !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -1075,16 +1075,16 @@ body {
   }
 
   .card-icon-fallback {
-    font-size: 3rem !important;
+    font-size: 3.5rem !important;
     color: #111111 !important;
   }
 
-  /* 卡片文字標籤適應 5cm 框架 */
+  /* 卡片文字標籤適應 6cm 框架 */
   .card-label, .core-grid .card-label {
-    height: 0.9cm !important;
-    line-height: 0.9cm !important;
+    height: 1.0cm !important;
+    line-height: 1.0cm !important;
     width: 100% !important;
-    font-size: 1rem !important;
+    font-size: 1.1rem !important;
     font-weight: bold !important;
     color: #000000 !important;
     display: flex !important;
