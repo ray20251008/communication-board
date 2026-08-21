@@ -961,10 +961,15 @@ body {
 }
 
 /* ==========================================================================
-   列印模式優化 (@media print)
+   列印模式優化 (@media print - 5cm x 5cm 實體規格)
    ========================================================================== */
 
 @media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
   .no-print {
     display: none !important;
   }
@@ -973,6 +978,9 @@ body {
     background: #ffffff !important;
     color: #000000 !important;
     padding: 0 !important;
+    margin: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   .board-canvas {
@@ -980,6 +988,9 @@ body {
     margin: 0 !important;
     padding: 0 !important;
     gap: 10px !important;
+    box-shadow: none !important;
+    border: none !important;
+    background-image: none !important;
   }
 
   .board-main-title h1 {
@@ -987,13 +998,17 @@ body {
     background: transparent !important;
     border: 2px solid #000000 !important;
     text-shadow: none !important;
+    font-size: 1.5rem !important;
+    padding: 6px 16px !important;
   }
 
   .sub-panel, .ship-hull {
     box-shadow: none !important;
-    border-color: #333333 !important;
-    background: #f4f6f9 !important;
+    border: 2px solid #333333 !important;
+    background: #ffffff !important;
     page-break-inside: avoid;
+    break-inside: avoid;
+    padding: 8px !important;
   }
 
   .panel-header-badge, .ship-title-banner {
@@ -1004,11 +1019,89 @@ body {
 
   .instruction-banner, .instruction-pill {
     border: 1px solid #999 !important;
+    color: #000000 !important;
   }
 
+  /* 輸出列印時，每張卡片皆強制為 5cm x 5cm (50mm x 50mm) 實體尺寸 */
   .card {
+    width: 5cm !important;
+    height: 5cm !important;
+    min-width: 5cm !important;
+    min-height: 5cm !important;
+    max-width: 5cm !important;
+    max-height: 5cm !important;
+    box-sizing: border-box !important;
     box-shadow: none !important;
-    border-width: 2px !important;
-    page-break-inside: avoid;
+    border: 2px solid #333333 !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 3mm !important;
+    background: #ffffff !important;
+  }
+
+  /* 卡片圖片容器適應 5cm 框架 */
+  .card-img-wrapper {
+    width: 100% !important;
+    height: 3.4cm !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: none !important;
+    overflow: hidden !important;
+  }
+
+  .card-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+
+  .card-icon-fallback {
+    font-size: 2.2rem !important;
+    color: #222222 !important;
+  }
+
+  /* 卡片文字標籤適應 5cm 框架 */
+  .card-label {
+    height: 1.1cm !important;
+    width: 100% !important;
+    font-size: 0.95rem !important;
+    font-weight: bold !important;
+    color: #000000 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    line-height: 1.2 !important;
+    word-break: break-all !important;
+  }
+
+  /* 核心主詞卡片輸出時同樣保持 5cm x 5cm */
+  .core-grid .card {
+    width: 5cm !important;
+    height: 5cm !important;
+    min-width: 5cm !important;
+    min-height: 5cm !important;
+  }
+
+  .core-grid .card-img-wrapper {
+    height: 3.4cm !important;
+  }
+
+  .core-grid .card-label {
+    font-size: 0.95rem !important;
+  }
+
+  /* 卡片網格列印排列 */
+  .cards-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 3mm !important;
+    justify-content: flex-start !important;
   }
 }
